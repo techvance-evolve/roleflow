@@ -1,107 +1,49 @@
-# Roleflow (plugin OpenCode, público)
+# Roleflow 2 · Codex
 
-[![npm version](https://img.shields.io/npm/v/roleflow.svg)](https://www.npmjs.com/package/roleflow) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+Instala cinco agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
 
-Un paquete público = toda tu estructura de desarrollo con IA. Lo actualizas 1 vez, todos tus proyectos, tu PC y cualquier server lo heredan. Nada de copiar a mano.
+## Instalación
 
-## Qué trae
-- 4 agentes: `planner` (`zai-coding-plan/glm-5.3`), `explorer` (`zai-coding-plan/glm-5.3-flash`), `implementer` (`opencode-go/kimi-k2.7-code`, tractor), `reviewer` (`opencode-go/qwen3.7-plus`, solo diff).
-- Chat default en tu plan Z.AI (`glm-5.3-flash`); Kimi/qwen van por el pool barato de Go.
-- 2 skills: `create-task`, `pr-review`.
-- Hooks anti-quema: trunca outputs gigantes (`read`/`bash`/`grep` >6000 chars), preserva estado al compactar, defaults baratos que cada proyecto puede sobreescribir.
-
-## Requisitos
-- Node.js 18+ y OpenCode instalados.
-- Suscripciones/keys según tu stack (ver tabla abajo). Las keys NUNCA van en este repo.
-
-## Instalación desde cualquier lugar
-
-1. En el `opencode.json` de tu proyecto agrega (pineado, recomendado):
-```json
-{ "$schema": "https://opencode.ai/config.json", "plugin": ["roleflow@1.0.7"] }
-```
-OpenCode instala el plugin solo. No necesitas `npm install roleflow` en el repo destino.
-2. Pon tus keys en un `.env` (raíz del proyecto o `~/.config/opencode/.env` para reusar en todos). Nombres **nativos** de OpenCode:
-```sh
-ZAI_API_KEY=...        # zai-coding-plan
-OPENCODE_API_KEY=...   # opencode-go
-```
-¿Primera vez? Genera el `.env` desde el clon de roleflow con `npm run setup` y cópialo donde lo necesites. El plugin (`RoleflowPlugin`) lo autocarga, no necesitas `source .env`.
-3. Abre OpenCode en tu proyecto. El plugin aplica routing + recorte + compactación en vivo y se autocopia agentes/skills a `~/.config/opencode/` en cada arranque (sin `npm install` manual).
-
-## Dependencias: API keys
-
-| Variable | Provider nativo | Dónde se consigue | Obligatoria |
-|---|---|---|---|
-| `ZAI_API_KEY` | `zai-coding-plan` (GLM: planner + flash) | Panel de Z.ai → API keys | Sí |
-| `OPENCODE_API_KEY` | `opencode-go` (pool: k2.7-code / qwen-plus) | opencode.ai → Go → API key | Sí |
-
-El setup interactivo (`npm run setup`) las pide ocultando lo tecleado y las guarda en `.env` (gitignored, nunca se publica). El plugin las autocarga al arrancar. Hay un `.env.example` con placeholders como guía. Si prefieres no usar `.env`, exporta las mismas variables en tu server por el método que uses (systemd env, Docker secrets, CI secrets, etc).
-
-**Sobre el nombrespacing:** todos los plugins de OpenCode corren en el mismo proceso y comparten `process.env`. `ZAI_API_KEY` mantiene ese nombre porque es la que el proveedor `zai-coding-plan` de OpenCode lee de forma nativa. Los ajustes propios de roleflow siempre usan prefijo `ROLEFLOW_*`.
-
-## Customizar modelos
-
-Los defaults del plugin solo rellenan huecos: si tu proyecto (o tu config global) declara un modelo, gana el proyecto. En el `opencode.json` del proyecto:
-
-```json
-{
-  "plugin": ["roleflow@1.0.7"],
-  "model": "zai-coding-plan/glm-5.3",
-  "small_model": "opencode-go/qwen3.7-plus",
-  "agent": {
-    "planner":     { "model": "zai-coding-plan/glm-5.3" },
-    "explorer":    { "model": "zai-coding-plan/glm-5.3-flash" },
-    "implementer": { "model": "opencode-go/kimi-k2.7-code" },
-    "reviewer":    { "model": "opencode-go/qwen3.7-plus" }
-  }
-}
-```
-
-Defaults de roleflow (lo que aplica si tu config no dice lo contrario):
-
-| Rol | Modelo | Va por |
-|---|---|---|
-| chat (`model`) | `zai-coding-plan/glm-5.3-flash` | ZAI $80 |
-| `small_model` | `opencode-go/qwen3.7-plus` | Go $10 |
-| `planner` | `zai-coding-plan/glm-5.3` | ZAI $80 |
-| `explorer` | `zai-coding-plan/glm-5.3-flash` | ZAI $80 |
-| `implementer` | `opencode-go/kimi-k2.7-code` | Go $10 |
-| `reviewer` | `opencode-go/qwen3.7-plus` | Go $10 |
-
-## Actualizar
-- Cambios del sistema: se hacen aquí 1 vez y se publica nueva versión (`0.1.0` → `0.2.0`).
-- Cada proyecto/server sube el pin cuando quiere. `latest` solo para pruebas.
-
-## Sacar nueva versión (mantenedor)
+En la raíz de un repositorio de confianza, ejecuta:
 
 ```sh
-# 1. ver qué haría (no escribe nada):
-npm run release -- minor --dry-run
-# patch | minor | major | 0.2.0
-
-# 2. bump real (compila dist, valida ficheros, .gitignore, .env ignorado, npm pack --dry-run):
-npm run release -- minor
-
-# 3. revisar + publicar (lo haces tú):
-git add package.json
-git commit -m "release: v0.2.0"
-git tag v0.2.0 && git push && git push --tags
-npm publish --access public
+npx --yes roleflow@2.0.0 install --dry-run
+npx --yes roleflow@2.0.0 install
+npx --yes roleflow@2.0.0 check
 ```
 
-El script nunca hace `push` ni `publish` solo. Si falta un fichero o `.env` no está ignorado, aborta.
+Abre una sesión nueva de Codex en el proyecto y prueba este pedido:
 
-## Estructura del repo
-```
-roleflow/
-  src/index.ts            <- source (RoleflowPlugin, ships compiled to dist/)
-  dist/index.js           <- build output, what OpenCode loads (`npm run build`)
-  agents/*.md             <- 4 roles
-  skills/*/SKILL.md       <- 2 skills
-  scripts/setup.mjs       <- setup interactivo de keys (npm run setup)
-  scripts/release.mjs     <- flujo release (npm run release -- minor)
-  .env.example            <- placeholders, sin secretos
-  postinstall.mjs         <- compat: copia agents/skills al config local
-  preuninstall.mjs        <- limpieza al desinstalar
-```
+> $roleflow Implementa el cambio descrito en el issue adjunto. Usa los agentes de Roleflow, ejecuta las pruebas afectadas y pide una revisión independiente. No publiques el resultado.
+
+Para compartir la instalación, versiona los agentes en `.codex/agents/`, las skills en `.agents/skills/` y el manifiesto `.codex/roleflow.json`. Revisa los archivos antes del commit. No necesitas instalar el paquete en producción. Instalarlo con npm por sí solo no modifica el proyecto.
+
+## Cómo se reparte el trabajo
+
+| Agente | Modelo | Esfuerzo | Uso |
+| --- | --- | --- | --- |
+| rf_explorer | GPT-6 Luna | high | Encontrar archivos, símbolos y pruebas |
+| rf_planner | GPT-6.2 Sol | medium | Ordenar cambios con dependencias |
+| rf_implementer | GPT-6.2 Sol | medium | Implementar y ejecutar pruebas |
+| rf_reviewer | GPT-6.2 Sol | high | Revisar el resultado en una sesión independiente |
+| rf_architect | GPT-6.3 Astra | high | Evaluar una decisión de diseño con autorización |
+
+La skill `$roleflow` solicita implementación y revisión para cambios acotados. Añade exploración cuando se desconoce el área y planificación para cambios complejos. Permite una ronda de correcciones. También puedes pedir `$create-task`, `$pr-review` o `$resolve-conflicts` por separado.
+
+Estas reglas son instrucciones para Codex. El entorno de la sesión principal controla permisos, aislamiento y acceso a modelos. Una sesión de solo lectura permite explorar y revisar. Para implementar se necesita permiso de escritura. La cuota se consume al ejecutar Codex. El paquete no usa claves ni se conecta al tablero, publica PR o programa ejecuciones.
+
+## Actualización y retirada
+
+Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@2.0.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
+
+El manifiesto contiene huellas SHA-256. Si hay archivos preexistentes o editados, la operación se detiene. Respalda tus cambios fuera de las rutas gestionadas y revisa el diff antes de restaurar o mover los archivos en conflicto. No borres el manifiesto antes de desinstalar. Para una variante personalizada, copia el agente a otro nombre de archivo y cambia también su campo name.
+
+## Migración desde 1.x
+
+La versión 2 sustituye el plugin OpenCode por una CLI de instalación explícita. Retira la referencia a roleflow de la lista de plugins de OpenCode en cada consumidor antes de migrar. Los proyectos que sigan en OpenCode deben fijar 1.0.7. La versión 2 no importa archivos .env, no registra hooks ni elimina configuraciones de la versión anterior. Las recomendaciones de limitar contexto sustituyen el truncado automático de 1.x.
+
+## Desarrollo
+
+Ejecuta `npm ci`, `npm test` y `npm pack --dry-run`. Prueba también la instalación del archivo .tgz en un repositorio temporal. El paquete se distribuye como JavaScript ESM sin compilación ni dependencias externas.
+
+Licencia MIT.

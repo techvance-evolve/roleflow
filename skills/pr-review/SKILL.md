@@ -1,9 +1,7 @@
 ---
 name: pr-review
-description: Revisa un diff y decide si se aprueba
+description: Revisa un PR o diff local con un revisor independiente de Roleflow.
 ---
-Pasos:
-1. Leer solo el diff asignado.
-2. Verificar: rompe algo, falta test, riesgo seguridad.
-3. Responder: APRUEBA o PIDE CAMBIOS con archivo:línea.
-4. No proponer refactors fuera del alcance del PR.
+Confirma la base real del PR. Para una rama compara desde el ancestro común. Para trabajo local incluye cambios preparados, sin preparar y archivos nuevos del alcance solicitado.
+Envía los criterios y el diff a un nuevo rf_reviewer. No envíes la conclusión del autor. Si falta el diff o el revisor, informa el bloqueo.
+Devuelve hallazgos por gravedad, ruta y línea, impacto y prueba que los reproduce. Distingue pruebas ejecutadas de propuestas. No edites ni publiques la revisión.

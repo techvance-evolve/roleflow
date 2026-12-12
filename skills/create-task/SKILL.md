@@ -1,9 +1,7 @@
 ---
 name: create-task
-description: Convierte un área en tareas pequeñas revisables con criterios de aceptación
+description: Descompone una funcionalidad en tareas pequeñas y comprobables antes de implementarla.
 ---
-Pasos:
-1. Leer alcance del área.
-2. Partir en tareas de <10 archivos.
-3. Cada tarea: objetivo, archivos probables, cómo validar, qué NO tocar.
-4. Devolver lista ordenada por dependencia.
+Lee las reglas de producto y contribución del proyecto. Identifica dependencias y dudas funcionales.
+Redacta tareas ordenadas por dependencia, procurando limitar cada una a menos de diez archivos. Incluye objetivo, exclusiones, rutas probables, criterios Dado/Cuando/Entonces y pruebas.
+Separa decisiones pendientes de requisitos confirmados. Entrega borradores sin crear issues ni editar código.
