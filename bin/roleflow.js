@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const { version } = JSON.parse(read('package.json'));
-const agents = ['explorer', 'planner', 'implementer', 'reviewer', 'architect'];
+const agents = ['explorer', 'planner', 'implementer', 'reviewer', 'architect', 'qa-explorer'];
 const skills = ['roleflow', 'create-task', 'pr-review', 'resolve-conflicts'];
 const assets = [
   ...agents.map(role => ['.codex', 'agents/rf-' + role + '.toml']),

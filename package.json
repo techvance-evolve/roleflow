@@ -1,6 +1,6 @@
 {
   "name": "roleflow",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Agentes y skills de Codex para explorar, planificar, implementar y revisar cambios por proyecto.",
   "type": "module",
   "bin": { "roleflow": "bin/roleflow.js" },

@@ -1,15 +1,15 @@
 # Roleflow 2 · Codex
 
-Instala cinco agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
+Instala seis agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
 
 ## Instalación
 
 En la raíz de un repositorio de confianza, ejecuta:
 
 ```sh
-npx --yes roleflow@2.0.0 install --dry-run
-npx --yes roleflow@2.0.0 install
-npx --yes roleflow@2.0.0 check
+npx --yes roleflow@2.1.0 install --dry-run
+npx --yes roleflow@2.1.0 install
+npx --yes roleflow@2.1.0 check
 ```
 
 Abre una sesión nueva de Codex en el proyecto y prueba este pedido:
@@ -25,6 +25,7 @@ Para compartir la instalación, versiona los agentes en `.codex/agents/`, las sk
 | rf_explorer | GPT-6 Luna | high | Encontrar archivos, símbolos y pruebas |
 | rf_planner | GPT-6.2 Sol | medium | Ordenar cambios con dependencias |
 | rf_implementer | GPT-6.2 Sol | medium | Implementar y ejecutar pruebas |
+| rf_qa_explorer | GPT-6.2 Sol | medium | Explorar una interfaz temporal con datos ficticios y capturas |
 | rf_reviewer | GPT-6.2 Sol | high | Revisar el resultado en una sesión independiente |
 | rf_architect | GPT-6.3 Astra | high | Evaluar una decisión de diseño con autorización |
 
@@ -34,7 +35,7 @@ Estas reglas son instrucciones para Codex. El entorno de la sesión principal co
 
 ## Actualización y retirada
 
-Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@2.0.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
+Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@2.1.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
 
 El manifiesto contiene huellas SHA-256. Si hay archivos preexistentes o editados, la operación se detiene. Respalda tus cambios fuera de las rutas gestionadas y revisa el diff antes de restaurar o mover los archivos en conflicto. No borres el manifiesto antes de desinstalar. Para una variante personalizada, copia el agente a otro nombre de archivo y cambia también su campo name.
 
