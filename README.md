@@ -1,4 +1,4 @@
-# Roleflow 2 · Codex
+# Roleflow 3 · Codex
 
 Instala siete agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
 
@@ -7,9 +7,9 @@ Instala siete agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 
 En la raíz de un repositorio de confianza, ejecuta:
 
 ```sh
-npx --yes roleflow@2.2.0 install --dry-run
-npx --yes roleflow@2.2.0 install
-npx --yes roleflow@2.2.0 check
+npx --yes roleflow@3.0.0 install --dry-run
+npx --yes roleflow@3.0.0 install
+npx --yes roleflow@3.0.0 check
 ```
 
 Abre una sesión nueva de Codex en el proyecto y prueba este pedido:
@@ -36,7 +36,7 @@ Estas reglas son instrucciones para Codex. El entorno de la sesión principal co
 
 ## Actualización y retirada
 
-Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@2.2.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
+Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@3.0.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
 
 El manifiesto contiene huellas SHA-256. Si hay archivos preexistentes o editados, la operación se detiene. Respalda tus cambios fuera de las rutas gestionadas y revisa el diff antes de restaurar o mover los archivos en conflicto. No borres el manifiesto antes de desinstalar. Para una variante personalizada, copia el agente a otro nombre de archivo y cambia también su campo name.
 
@@ -49,3 +49,15 @@ La versión 2 sustituye el plugin OpenCode por una CLI de instalación explícit
 Ejecuta `npm ci`, `npm test` y `npm pack --dry-run`. Prueba también la instalación del archivo .tgz en un repositorio temporal. El paquete se distribuye como JavaScript ESM sin compilación ni dependencias externas.
 
 Licencia MIT.
+
+## Evaluaciones 3.0
+
+El evaluador funciona sin red. La suite vive en el proyecto. Cada caso tiene id único, role, input, decision esperada, signals (grupos de alternativas textuales) y opcionalmente forbid. El ejecutor entrega exclusivamente la salida de cases al agente en una sesión limpia. Las respuestas son una lista de objetos con id, decision y reason. Cada grupo requiere una coincidencia, sin distinguir acentos ni mayúsculas. Una omisión falla. La evaluación de texto es una señal aproximada que requiere revisión humana.
+
+```sh
+roleflow eval cases suite.json
+roleflow eval score suite.json answers.json > baseline.json
+roleflow eval compare baseline.json candidate.json
+```
+
+Solo se propone una mejora si recupera algún caso sin perder ninguno en la misma suite. Las decisiones de despliegue, ejecución de modelos y presupuesto pertenecen al consumidor. Las instalaciones 2.x se actualizan con install y conservan la protección de archivos personalizados.

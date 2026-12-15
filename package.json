@@ -1,11 +1,11 @@
 {
   "name": "roleflow",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Agentes y skills de Codex para explorar, planificar, implementar y revisar cambios por proyecto.",
   "type": "module",
   "bin": { "roleflow": "bin/roleflow.js" },
   "engines": { "node": ">=20" },
-  "files": ["bin/roleflow.js", "agents/*.toml", "skills/*/SKILL.md"],
+  "files": ["bin/roleflow.js", "bin/evals.js", "agents/*.toml", "skills/*/SKILL.md"],
   "scripts": {
     "test": "node --test",
     "prepublishOnly": "npm test",
