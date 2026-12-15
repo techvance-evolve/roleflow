@@ -13,3 +13,5 @@ Elige el camino más corto y anuncia la elección. Usa los agentes indicados por
 Pasa a cada rol solo el objetivo, los criterios y la evidencia necesaria. Un único agente puede editar. Si hay ambigüedad funcional, detente con una pregunta concreta. Para la revisión abre un agente nuevo, dale los criterios y el diff acotado, incluyendo archivos nuevos, sin la conclusión del implementador. Permite una ronda de corrección y una nueva revisión independiente. Si persisten problemas, detente.
 
 Entrega resumen, archivos modificados, pruebas ejecutadas y omitidas, dictamen y decisiones pendientes. No hagas push, merge ni despliegues. La publicación y el estado del tablero corresponden al operador.
+
+Si el proyecto ofrece un índice de producto, consulta solo las fichas pertinentes. Ante cambios de comportamiento actualiza la fuente canónica y regenera las vistas mediante el comando del proyecto. No copies detalles internos a campos públicos. Registra pruebas de los criterios de aceptación, escenarios no observados y cambios de documentación. Trata un límite de presupuesto como una pausa, nunca como aprobación.

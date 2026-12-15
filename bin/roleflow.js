@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { evaluate } from './evals.js';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,7 +31,9 @@ function existing(file) {
 }
 
 function main([command, flag, ...extra]) {
+  if (command === 'eval') return console.log(JSON.stringify(evaluate([flag, ...extra])));
   if (!command || command === '--help') {
+    console.log('roleflow eval cases suite.json | score suite.json answers.json | compare before.json after.json');
     console.log('roleflow install|check|remove [--dry-run]  (desde la raíz del proyecto)');
     return;
   }
