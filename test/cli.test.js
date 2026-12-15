@@ -28,14 +28,15 @@ test('previews, bad flags and checks never write', t => {
   assert.deepEqual(readdirSync(root), []);
 });
 
-test('installs five agents and four skills, repeats, removes only its own files', t => {
+test('installs six agents and four skills, repeats, removes only its own files', t => {
   const { path, run } = project(t);
   mkdirSync(path('.codex'));
   writeFileSync(path('.codex/config.toml'), '# personal');
   run('install');
   run('check');
   assert.match(run('install'), /0 cambios/);
-  assert.equal(readdirSync(path('.codex/agents')).length, 5);
+  assert.equal(readdirSync(path('.codex/agents')).length, 6);
+  assert.match(readFileSync(path('.codex/agents/rf-qa-explorer.toml'), 'utf8'), /name = "rf_qa_explorer"/);
   assert.equal(readdirSync(path('.agents/skills')).length, 4);
   assert.match(readFileSync(path(reviewer), 'utf8'), /name = "rf_reviewer"/);
   run('remove --dry-run');
@@ -54,7 +55,7 @@ test('refuses edits before making partial changes', t => {
   writeFileSync(path('.agents/skills/resolve-conflicts/SKILL.md'), 'personal');
   for (const op of ['check', 'install', 'remove']) run(op, 1);
   assert.equal(existsSync(path(reviewer)), false);
-  assert.equal(readdirSync(path('.codex/agents')).length, 4);
+  assert.equal(readdirSync(path('.codex/agents')).length, 5);
 });
 
 test('repairs missing files and upgrades an older manifest', t => {
