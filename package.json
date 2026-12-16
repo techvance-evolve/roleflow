@@ -1,11 +1,21 @@
 {
   "name": "roleflow",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Agentes y skills de Codex para explorar, planificar, implementar y revisar cambios por proyecto.",
   "type": "module",
-  "bin": { "roleflow": "bin/roleflow.js" },
-  "engines": { "node": ">=20" },
-  "files": ["bin/roleflow.js", "bin/evals.js", "agents/*.toml", "skills/*/SKILL.md"],
+  "bin": {
+    "roleflow": "bin/roleflow.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/roleflow.js",
+    "bin/evals.js",
+    "bin/triage.js",
+    "agents/*.toml",
+    "skills/*/SKILL.md"
+  ],
   "scripts": {
     "test": "node --test",
     "prepublishOnly": "npm test",
@@ -17,5 +27,11 @@
     "type": "git",
     "url": "git+https://github.com/techvance-evolve/roleflow.git"
   },
-  "keywords": ["codex", "subagents", "skills", "code-review", "workflow"]
+  "keywords": [
+    "codex",
+    "subagents",
+    "skills",
+    "code-review",
+    "workflow"
+  ]
 }

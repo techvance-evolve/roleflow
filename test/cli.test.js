@@ -28,7 +28,7 @@ test('previews, bad flags and checks never write', t => {
   assert.deepEqual(readdirSync(root), []);
 });
 
-test('installs seven agents and four skills, repeats, removes only its own files', t => {
+test('installs seven agents and five skills, repeats, removes only its own files', t => {
   const { path, run } = project(t);
   mkdirSync(path('.codex'));
   writeFileSync(path('.codex/config.toml'), '# personal');
@@ -38,7 +38,7 @@ test('installs seven agents and four skills, repeats, removes only its own files
   assert.equal(readdirSync(path('.codex/agents')).length, 7);
   assert.match(readFileSync(path('.codex/agents/rf-investigator.toml'), 'utf8'), /name = "rf_investigator"/);
   assert.match(readFileSync(path('.codex/agents/rf-qa-explorer.toml'), 'utf8'), /name = "rf_qa_explorer"/);
-  assert.equal(readdirSync(path('.agents/skills')).length, 4);
+  assert.equal(readdirSync(path('.agents/skills')).length, 5);
   assert.match(readFileSync(path(reviewer), 'utf8'), /name = "rf_reviewer"/);
   run('remove --dry-run');
   run('check');

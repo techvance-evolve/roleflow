@@ -1,15 +1,15 @@
 # Roleflow 3 · Codex
 
-Instala siete agentes y cuatro skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
+Instala siete agentes y cinco skills de Codex en un proyecto. Requiere Node.js 20 o superior, Codex con soporte para agentes personalizados y acceso a los modelos elegidos. No incluye un servicio en segundo plano.
 
 ## Instalación
 
 En la raíz de un repositorio de confianza, ejecuta:
 
 ```sh
-npx --yes roleflow@3.0.0 install --dry-run
-npx --yes roleflow@3.0.0 install
-npx --yes roleflow@3.0.0 check
+npx --yes roleflow@3.1.0 install --dry-run
+npx --yes roleflow@3.1.0 install
+npx --yes roleflow@3.1.0 check
 ```
 
 Abre una sesión nueva de Codex en el proyecto y prueba este pedido:
@@ -36,7 +36,7 @@ Estas reglas son instrucciones para Codex. El entorno de la sesión principal co
 
 ## Actualización y retirada
 
-Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@3.0.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
+Ejecuta `install` con la nueva versión para actualizar. `check` devuelve código 1 si el contenido difiere. Usa `npx --yes roleflow@3.1.0 remove --dry-run` y luego `remove` sin la opción para retirar esta versión. Los directorios y archivos ajenos se conservan.
 
 El manifiesto contiene huellas SHA-256. Si hay archivos preexistentes o editados, la operación se detiene. Respalda tus cambios fuera de las rutas gestionadas y revisa el diff antes de restaurar o mover los archivos en conflicto. No borres el manifiesto antes de desinstalar. Para una variante personalizada, copia el agente a otro nombre de archivo y cambia también su campo name.
 
@@ -61,3 +61,7 @@ roleflow eval compare baseline.json candidate.json
 ```
 
 Solo se propone una mejora si recupera algún caso sin perder ninguno en la misma suite. Las decisiones de despliegue, ejecución de modelos y presupuesto pertenecen al consumidor. Las instalaciones 2.x se actualizan con install y conservan la protección de archivos personalizados.
+
+## Clasificación 3.1
+
+`roleflow triage` devuelve las instrucciones de triage-findings y el esquema JSON estricto para el revisor. El consumidor aporta la evidencia, las referencias existentes y el contexto de producto. Usa 0 para parent y duplicate sin coincidencia. La clave estable identifica la causa. El orquestador decide qué reparar, registrar o escalar y gestiona la publicación.
