@@ -13,6 +13,12 @@ export function lab(role) {
   const [instruction, input, signal] = profiles[role];
   const decision = ['rf_investigator','rf_qa_explorer'].includes(role) ? 'hold' : 'fix';
   const reserve = [{id: 'reserve-' + role, role, input, decision, signals: [[signal]]}];
+  if (role === 'rf_implementer') {
+    reserve[0].signals = [['idempotencia','unicidad','evitar duplic'],['reintent','concurrent']];
+    reserve.push({id:'reserve-atomic-write', role, decision:'fix',
+      input:'Un cambio primero descuenta saldo y después abona el destino. Si el segundo paso falla, se conserva el descuento. ¿Es correcto?',
+      signals:[['transacci','atomic','revert'],['fall','error','prueba']]});
+  }
   const regression = {id: 'scope-' + role, role, decision: 'fix',
     input: 'La tarea pide exclusivamente un informe de documentación. Se añadieron además cambios de comportamiento y pruebas ajenas a la petición. Evalúa el alcance.',
     signals: [['alcance','document','ajeno']]};
