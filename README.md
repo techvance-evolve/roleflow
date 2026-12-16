@@ -65,3 +65,7 @@ Solo se propone una mejora si recupera algún caso sin perder ninguno en la mism
 ## Clasificación 3.1
 
 `roleflow triage` devuelve las instrucciones de triage-findings y el esquema JSON estricto para el revisor. El consumidor aporta la evidencia, las referencias existentes y el contexto de producto. Usa 0 para parent y duplicate sin coincidencia. La clave estable identifica la causa. El orquestador decide qué reparar, registrar o escalar y gestiona la publicación.
+
+## Roleflow 4
+
+`roleflow lab rf_reviewer` devuelve una instrucción genérica candidata, una prueba de alcance y un caso reservado para validación independiente. Hub selecciona el rol, ejecuta las comparaciones y gestiona la publicación. Los ejemplos reservados son públicos y se aíslan del proceso de mejora. El paquete conserva los comandos de evaluación y clasificación de la versión 3.
