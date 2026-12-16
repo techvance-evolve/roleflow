@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { lab } from "./lab.js";
 import { triage } from './triage.js';
 import { evaluate } from './evals.js';
 import { createHash } from 'node:crypto';
@@ -32,6 +33,7 @@ function existing(file) {
 }
 
 function main([command, flag, ...extra]) {
+  if (command === "lab" && !extra.length) return console.log(JSON.stringify(lab(flag)));
   if (command === 'triage' && !flag) return console.log(JSON.stringify(triage()));
   if (command === 'eval') return console.log(JSON.stringify(evaluate([flag, ...extra])));
   if (!command || command === '--help') {
