@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { triage } from './triage.js';
 import { evaluate } from './evals.js';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -7,7 +8,7 @@ import { dirname, join } from 'node:path';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const { version } = JSON.parse(read('package.json'));
 const agents = ['explorer', 'planner', 'implementer', 'reviewer', 'architect', 'qa-explorer', 'investigator'];
-const skills = ['roleflow', 'create-task', 'pr-review', 'resolve-conflicts'];
+const skills = ['roleflow', 'create-task', 'pr-review', 'resolve-conflicts', 'triage-findings'];
 const assets = [
   ...agents.map(role => ['.codex', 'agents/rf-' + role + '.toml']),
   ...skills.map(name => ['.agents', 'skills/' + name + '/SKILL.md'])
@@ -31,8 +32,10 @@ function existing(file) {
 }
 
 function main([command, flag, ...extra]) {
+  if (command === 'triage' && !flag) return console.log(JSON.stringify(triage()));
   if (command === 'eval') return console.log(JSON.stringify(evaluate([flag, ...extra])));
   if (!command || command === '--help') {
+    console.log('roleflow triage');
     console.log('roleflow eval cases suite.json | score suite.json answers.json | compare before.json after.json');
     console.log('roleflow install|check|remove [--dry-run]  (desde la raíz del proyecto)');
     return;
